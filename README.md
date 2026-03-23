@@ -1,4 +1,4 @@
-# Sistema Unificado de Gestion de Empleados
+# WEB Funcional CRUD Gestion de Empleados 3236085
 
 Repositorio unificado con una aplicacion frontend en React y una API backend en Node.js/Express conectada a MongoDB. La estructura se simplifico para trabajar desde una sola raiz y mantener el proyecto claro en Windows.
 

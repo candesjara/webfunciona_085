@@ -1,21 +1,25 @@
 /**
- * Modelo de datos para Empleados.
+ * Modelo de datos para empleados.
  *
- * Este archivo define la estructura que tendrán los documentos de empleados
- * en la base de datos MongoDB, utilizando Mongoose.
+ * Este archivo define la estructura que tendran los documentos de empleados
+ * dentro de MongoDB usando Mongoose. En terminos de negocio, cada documento
+ * representa un empleado visible en la interfaz de gestion.
  */
 
 const mongoose = require('mongoose');
 const { Schema } = mongoose;
 
 /**
- * Definición del esquema de empleado.
+ * Esquema de empleado.
  *
- * Cada empleado tendrá los siguientes campos:
- * - name: nombre del empleado (string, requerido)
- * - position: cargo o puesto del empleado (string, requerido)
- * - office: ubicación u oficina (string, requerido)
- * - salary: salario del empleado (número, requerido)
+ * Cada empleado tiene:
+ * - `name`: nombre del empleado.
+ * - `position`: cargo o rol.
+ * - `office`: sede u oficina.
+ * - `salary`: salario.
+ *
+ * Todos los campos son obligatorios (`required: true`), lo que ayuda a
+ * mantener registros completos y coherentes para el frontend y la API.
  */
 const EmpleadoSchema = new Schema({
     name: { type: String, required: true },
@@ -25,8 +29,6 @@ const EmpleadoSchema = new Schema({
 });
 
 /**
- * Exportamos el modelo para poder usarlo en otros archivos (controladores, rutas).
- * El primer parámetro es el nombre de la colección ('Empleado'),
- * y el segundo es el esquema definido anteriormente.
+ * Se exporta el modelo para reutilizarlo en controladores, rutas y pruebas.
  */
 module.exports = mongoose.model('Empleado', EmpleadoSchema);

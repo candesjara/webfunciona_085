@@ -3,17 +3,25 @@ import React, { useEffect, useState } from "react";
 const API_URL = process.env.REACT_APP_API_URL || "http://localhost:3000";
 
 /**
- * Formulario reutilizado para crear y editar empleados. El mismo componente
- * cambia de modo segun `employeeToEdit`, por eso las pruebas cubren ambos
- * caminos y la limpieza del estado local.
+ * Formulario reutilizado para crear y editar empleados.
+ *
+ * La misma interfaz sirve para dos flujos:
+ * - crear un registro nuevo,
+ * - editar un registro existente.
+ *
+ * La diferencia depende de la prop `employeeToEdit`:
+ * - si viene un empleado, el formulario se rellena y envia un `PUT`,
+ * - si viene `null`, el formulario queda vacio y envia un `POST`.
  */
 function EmployeeForm({ employeeToEdit, onSaveComplete }) {
+  // Cada input mantiene su propio estado para reflejar lo que escribe la persona usuaria.
   const [name, setName] = useState("");
   const [position, setPosition] = useState("");
   const [office, setOffice] = useState("");
   const [salary, setSalary] = useState("");
 
   useEffect(() => {
+    // Si llega un empleado desde el componente padre, se precargan los campos.
     if (employeeToEdit) {
       setName(employeeToEdit.name);
       setPosition(employeeToEdit.position);
@@ -22,6 +30,7 @@ function EmployeeForm({ employeeToEdit, onSaveComplete }) {
       return;
     }
 
+    // Si no hay empleado seleccionado, se limpia el formulario y vuelve al modo creacion.
     setName("");
     setPosition("");
     setOffice("");
@@ -29,9 +38,13 @@ function EmployeeForm({ employeeToEdit, onSaveComplete }) {
   }, [employeeToEdit]);
 
   const handleSubmit = (e) => {
+    // Evita que el navegador recargue la pagina al enviar el formulario.
     e.preventDefault();
 
+    // Este objeto sera enviado como cuerpo JSON al backend.
     const newEmployee = { name, position, office, salary };
+
+    // El metodo y la URL dependen del modo actual del formulario.
     const method = employeeToEdit ? "PUT" : "POST";
     const url = employeeToEdit
       ? `${API_URL}/api/empleados/${employeeToEdit._id}`
@@ -44,6 +57,8 @@ function EmployeeForm({ employeeToEdit, onSaveComplete }) {
     })
       .then((res) => res.json())
       .then((data) => {
+        // Si el backend devuelve un nombre actualizado se usa ese; si no,
+        // se reutiliza el valor local para construir el mensaje al usuario.
         const nombreMostrar = data.name || name;
 
         alert(
@@ -52,6 +67,8 @@ function EmployeeForm({ employeeToEdit, onSaveComplete }) {
             : `Empleado ${nombreMostrar} creado`
         );
 
+        // Tras guardar se limpian los campos y se notifica al componente padre
+        // para que refresque la lista.
         setName("");
         setPosition("");
         setOffice("");

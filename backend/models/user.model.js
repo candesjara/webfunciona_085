@@ -1,9 +1,18 @@
 const mongoose = require('mongoose');
 
 /**
- * Modelo minimo de usuario para autenticacion basica.
- * La unicidad del correo es una regla funcional relevante y por eso se
- * complementa con pruebas en el controlador, no solo con el esquema.
+ * Modelo de usuario.
+ *
+ * Un modelo de Mongoose define la forma de los documentos que se guardan en
+ * MongoDB y las reglas minimas que deben cumplir antes de persistirse.
+ *
+ * Este modelo representa cuentas de acceso al sistema, no empleados del
+ * negocio. Su objetivo principal es soportar el flujo de autenticacion.
+ *
+ * Campos:
+ * - `nombre`: nombre visible del usuario.
+ * - `email`: correo que identifica la cuenta y no debe repetirse.
+ * - `password`: contrasena ya transformada a hash.
  */
 const userSchema = new mongoose.Schema({
   nombre: { type: String, required: true },
